@@ -6,7 +6,7 @@ package server
 
 import (
 	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/fiber/v2/middleware/recover"
+	recovermw "github.com/gofiber/fiber/v2/middleware/recover"
 )
 
 type FiberServer struct {
@@ -21,7 +21,7 @@ func New() *FiberServer {
 		}),
 	}
 
-	server.App.Use(recover.New())
+	server.App.Use(recovermw.New())
 
 	return server
 }
