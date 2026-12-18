@@ -2,16 +2,13 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-FROM alpine:3.24.4
+FROM gcr.io/distroless/static:nonroot
 
 WORKDIR /app
 
-RUN addgroup -g 1000 -S app
-RUN adduser -u 1000 -D -H -S -G app app
+COPY issuer-service /app/issuer-service
 
-COPY --chown=app:app issuer-service /app/issuer-service
-
-USER 1000:1000
+USER 65532:65532
 
 EXPOSE 8080
 
