@@ -21,7 +21,7 @@ ARG VERSION=dev
 
 RUN go build -ldflags="-X 'issuer-service-go/internal/version.Version=${VERSION}' -X 'issuer-service-go/internal/version.BuildDate=$(date -u +'%Y-%m-%dT%H:%M:%SZ')'" -o issuer-service cmd/api/main.go
 
-FROM alpine:3.24.4 AS runtime
+FROM alpine:3.25.0 AS runtime
 WORKDIR /app
 # Rebuilt on every CI build (no-cache-filters: runtime) so security updates are picked up.
 RUN apk upgrade --no-cache

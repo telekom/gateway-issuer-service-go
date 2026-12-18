@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 WORKDIR /app
 
