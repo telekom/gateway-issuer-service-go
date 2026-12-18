@@ -105,7 +105,7 @@ hooks: ## Verify prerequisites and install the opt-in Git hooks.
 
 .PHONY: build
 build: ## Build issuer-service binary.
-	go build -o issuer-service ./cmd/api/main.go
+	CGO_ENABLED=0 go build -o issuer-service ./cmd/api/main.go
 
 .PHONY: run
 run:  ## Run a controller from your host.
